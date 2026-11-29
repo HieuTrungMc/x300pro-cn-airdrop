@@ -6,14 +6,13 @@ AirDrop support through Quick Share for vivo X300 Pro CN variant.
 > A REBOOT, THE MODULE STOPS WORKING UNTIL ROOT IS ACTIVE AGAIN!
 
 ## What it does
-- Binds vivo's stock `wonder.ko` AirDrop driver, which the CN device tree never starts (`wonder_attach.ko`).
-- Mounts Google's `mosey_server` daemon, its library and the Quick Share extension app as a privileged app.
-- Declares the daemon's service to Android and starts it with the stock SELinux identity.
-- Keeps the Quick Share extension visible to iPhones (permissions, battery allowlist, restart before Android's 30-min freezer).
-- Action button: turns Apple sharing on/off and shows a status check.
+- Starts vivo's stock AirDrop driver (`wonder.ko`). The CN firmware has it but never turns it on.
+- Adds Google's `mosey_server` daemon and the Quick Share extension app.
+- Keeps the Quick Share extension running so iPhones can always see your phone.
+- Action button turns AirDrop support on or off and shows the status.
 
 ## Requirements
-- vivo X300 Pro CN (V2502A) on `PD2502_A_17.1.13.6.W10`. The module checks the kernel and driver hashes and refuses anything else.
+- vivo X300 Pro CN (V2502A) on `PD2502_A_17.1.13.6.W10`. Any other firmware is refused.
 - Root with KernelSU plus a small mount module (Mountify).
 - Google Play services, Quick Share, and Quick Share extension **60715** from the Play Store.
 - Optional: Vector (LSPosed) with `mosey_rxfix` for fast receive.
@@ -38,16 +37,15 @@ python tools/build_zip.py
 Output: `out/x300pro-cn-airdrop.zip`. Rebuilding `wonder_attach.ko` needs a Linux GKI 6.12 kernel tree.
 
 ## Install / remove
-Flash the zip in the KernelSU manager and reboot. Then press Action to turn AirDrop
-support on or off. It also shows whether each part is running.
+Flash the zip in the KernelSU manager and reboot. Then press Action to turn AirDrop support on or off.
+
 Uninstall from the manager will restore permissions and Quick Share extension's component state.
 
 ## Disclaimer
 I made this in my free time while daily driving and modding my device. It is not affiliated with or
 endorsed by vivo, Google or Apple.
 
-- It loads a kernel module and changes how system services run. A fault can break Wi-Fi,
-  Quick Share or other features, or crash and restart the phone.
+- It loads a kernel module. If something goes wrong it can break Wi-Fi or Quick Share, or reboot your phone.
 - I have only tested it on my own device with the firmware listed above. Other builds are refused to work on purpose, and will be adding/added support if I still have my free time.
-- The vivo and Google binaries it uses belong to their owners and are not in this repo.
+- vivo's and Google's binaries belong to them and are not in this repo.
 - It comes as-is, with no warranty at all. You are responsible for your device and your data.
