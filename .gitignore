@@ -1,0 +1,8 @@
+blobs/*
+!blobs/README.md
+out/
+mosey_rxfix/build/
+*.apk
+*.idsig
+*.jks
+*.zip

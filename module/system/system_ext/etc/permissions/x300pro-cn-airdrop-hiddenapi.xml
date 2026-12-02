@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Quick Share extension calls the hidden ServiceManager.waitForDeclaredService().
+     SystemConfig honours this tag only for system apps, so it works together with the
+     priv-app copy in /system_ext. -->
+<config>
+    <hidden-api-whitelisted-app package="com.google.android.mosey" />
+</config>
