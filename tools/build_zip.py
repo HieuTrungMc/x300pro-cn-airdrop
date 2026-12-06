@@ -1,5 +1,6 @@
-"""Builds out/x300pro-cn-airdrop.zip from module/ plus the three Google files in blobs/."""
+"""Builds out/x300pro-cn-airdrop.zip from module/ plus the Google files in blobs/."""
 import hashlib
+import io
 from pathlib import Path
 import stat
 import sys
@@ -12,6 +13,8 @@ BLOBS = {
     "libmosey_daemon_ffi.so": "system/system_ext/lib64/libmosey_daemon_ffi.so",
     "MoseyApp.apk": "system/system_ext/priv-app/MoseyApp/MoseyApp.apk",
 }
+# Quick Share extension 1.0.980159239 (60715) from APKMirror. customize.sh installs its splits.
+APKM = ("QuickShareExtension.apkm", "14a210a545cd8804a6b214dffc25bce577e9a4ff2efe0c7f1867dd7a7734278b")
 
 
 def main():
@@ -23,6 +26,16 @@ def main():
         if not path.is_file():
             sys.exit(f"Missing blobs/{blob} (see blobs/README.md)")
         files[dest] = path.read_bytes()
+    path = ROOT / "blobs" / APKM[0]
+    if not path.is_file():
+        sys.exit(f"Missing blobs/{APKM[0]} (see blobs/README.md)")
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != APKM[1]:
+        sys.exit(f"SHA-256 mismatch: blobs/{APKM[0]}")
+    with zipfile.ZipFile(io.BytesIO(data)) as bundle:
+        for name in bundle.namelist():
+            if name.endswith(".apk") and "/" not in name:
+                files["quickshare/" + name] = bundle.read(name)
     # The installer checks the same pins on the phone; fail here first.
     for line in files["payload.sha256"].decode().splitlines():
         digest, name = line.split()

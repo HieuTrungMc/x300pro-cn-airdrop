@@ -13,7 +13,7 @@ The CN firmware already has vivo's AirDrop driver (`wonder.ko`), it's just never
 ## Requirements
 - vivo X300 Pro CN (V2502A) on `PD2502_A_17.1.13.6.W10` **only**
 - Root with KernelSU plus a small mount module ([Mountify](https://mmrl.dev/repository/zguectZGR/mountify)).
-- [Quick Share extension 1.0.927074190](https://www.apkmirror.com/apk/google-inc/quick-share-extension/quick-share-extension-1-0-927074190-release/quick-share-extension-1-0-927074190-2-android-apk-download/)
+- Quick Share extension 1.0.980159239, the module installs it for you
 - Vector (LSPosed) with `mosey_rxfix` for fast receive (**optional**)
 - vivo X300 CN (V2509A) isn't confirmed working yet (someone pls test)
 
@@ -36,7 +36,7 @@ Uninstall from the manager will restore permissions and Quick Share extension's 
 ## Build
 <sub>I wont confirm you can build it, just take the zip from **Releases** tab and install for the best experience</sub>
 
-Google's files are not in this repo. Put `mosey_server`, `libmosey_daemon_ffi.so` and `MoseyApp.apk` in `blobs/` (see `blobs/README.md`), then run:
+Google's files are not in this repo. Put `mosey_server`, `libmosey_daemon_ffi.so`, `MoseyApp.apk` and `QuickShareExtension.apkm` in `blobs/` (see `blobs/README.md`), then run:
 
 ```
 python tools/build_zip.py
