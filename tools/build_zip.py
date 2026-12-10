@@ -1,6 +1,7 @@
 """Builds out/x300pro-cn-airdrop.zip from module/ plus the Google files in blobs/."""
 import hashlib
 import io
+import json
 from pathlib import Path
 import stat
 import sys
@@ -13,8 +14,8 @@ BLOBS = {
     "libmosey_daemon_ffi.so": "system/system_ext/lib64/libmosey_daemon_ffi.so",
     "MoseyApp.apk": "system/system_ext/priv-app/MoseyApp/MoseyApp.apk",
 }
-# Quick Share extension 1.0.980159239 (60715) from APKMirror. customize.sh installs its splits.
-APKM = ("QuickShareExtension.apkm", "14a210a545cd8804a6b214dffc25bce577e9a4ff2efe0c7f1867dd7a7734278b")
+# Quick Share extension 1.0.1019059359 (90343) from APKMirror. customize.sh installs its splits.
+APKM = ("QuickShareExtension.apkm", "745c526e60ae98339175baf46e3a4e4f079da8190f78dd3a90083c2c852908e4")
 
 
 def main():
@@ -41,6 +42,12 @@ def main():
         digest, name = line.split()
         if name not in files or hashlib.sha256(files[name]).hexdigest() != digest:
             sys.exit(f"SHA-256 mismatch: {name}")
+    # The manager's update button compares update.json with the installed module.prop.
+    prop = dict(line.split("=", 1) for line in files["module.prop"].decode().splitlines())
+    update = json.loads((ROOT / "update.json").read_text())
+    if (update["version"], str(update["versionCode"])) != (prop["version"], prop["versionCode"]) \
+            or f"/v{prop['version']}/" not in update["zipUrl"]:
+        sys.exit("update.json does not match module.prop")
     out = ROOT / "out" / "x300pro-cn-airdrop.zip"
     out.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(out, "w") as archive:

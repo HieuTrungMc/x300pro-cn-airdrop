@@ -10,19 +10,19 @@ Inspired by [mosey-extended](https://github.com/thelok1s/mosey-extended) by thel
 ## What it does
 The CN firmware already has vivo's AirDrop driver (`wonder.ko`), it's just never turned on. This module turns it on and adds Google's `mosey_server` and the Quick Share extension app. It also keeps the extension running, so iPhones can always see your phone. It also unlocks Quick Share on CN firmware, so you don't need a separate unlock module.
 
-## Requirements
-- vivo X300 Pro CN (V2502A) on `PD2502_A_17.1.13.6.W10` **only**
+## Supported devices
+- vivo X300 Pro CN (V2502A) running:
+  - PD2502_A_17.1.13.6.W10
+  - PD2502_A_17.1.13.12.W10
 - Root with KernelSU plus a small mount module ([Mountify](https://mmrl.dev/repository/zguectZGR/mountify)).
-- Quick Share extension 1.0.980159239, the module installs it for you
-- Vector (LSPosed) with `mosey_rxfix` for fast receive (**optional**)
+- Quick Share extension 1.0.1019059359, the module installs it for you
 - vivo X300 CN (V2509A) isn't confirmed working yet (someone pls test)
 
 ## Speed (measured) (i love speedtesting)
 | Direction | Speed |
 |---|---|
 | vivo to iPhone | ~20.8 MB/s |
-| iPhone to vivo, with `mosey_rxfix` | 7 to 9 MB/s |
-| iPhone to vivo, without it | ~0.7 MB/s |
+| iPhone to vivo | ~10.8 MB/s |
 
 ## Install / remove
 Instruction will be updated in a later time.

@@ -15,21 +15,20 @@ fi
 for leaf in grants provider.before quickshare.opened; do
     [ ! -f "$live/state/$leaf" ] || cp "$live/state/$leaf" "$MODPATH/state/$leaf" || abort "package state"
 done
-# Install Quick Share extension 1.0.980159239 (60715), the build mosey_rxfix targets, unless the phone
-# has it or newer. Android keeps it as an update once Mountify adds our older system copy.
+# Install Quick Share extension 1.0.1019059359 (90343) unless the phone has it or newer. Older builds
+# read received files one byte at a time (~0.7 MB/s). Android keeps it as an update once Mountify
+# adds our older system copy.
 qs=$(/system/bin/pm list packages --show-versioncode com.google.android.mosey 2>/dev/null </dev/null |
     sed -n 's/^package:com\.google\.android\.mosey versionCode:\([0-9]*\)$/\1/p')
-if [ "${qs:-0}" -gt 60715 ]; then
-    ui_print "! Quick Share extension $qs is newer than 1.0.980159239; mosey_rxfix won't work on it"
-elif [ "${qs:-0}" -eq 60715 ]; then
-    ui_print "- Quick Share extension 1.0.980159239 already installed"
+if [ "${qs:-0}" -ge 90343 ]; then
+    ui_print "- Quick Share extension is up to date"
 else
     # system_server can read /data/local/tmp, not the module folder.
     tmp=/data/local/tmp/x300pro-quickshare
     rm -rf "$tmp" && mkdir "$tmp" && cp "$MODPATH"/quickshare/*.apk "$tmp"/ && chmod 0644 "$tmp"/*.apk &&
     out=$(/system/bin/pm install -r "$tmp"/*.apk 2>&1 </dev/null)
     case "$out" in
-        *Success*) ui_print "- Installed Quick Share extension 1.0.980159239" ;;
+        *Success*) ui_print "- Installed Quick Share extension 1.0.1019059359" ;;
         *) ui_print "! Quick Share extension install failed, install it yourself: $out" ;;
     esac
     rm -rf "$tmp"
