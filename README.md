@@ -14,6 +14,7 @@ The CN firmware already has vivo's AirDrop driver (`wonder.ko`), it's just never
 - vivo X300 Pro CN (V2502A) running:
   - PD2502_A_17.1.13.6.W10
   - PD2502_A_17.1.13.12.W10
+  - PD2502_A_17.1.13.26.W10
 - Root with KernelSU plus a small mount module ([Mountify](https://mmrl.dev/repository/zguectZGR/mountify)).
 - Quick Share extension 1.0.1019059359, the module installs it for you
 - vivo X300 CN (V2509A) isn't confirmed working yet (someone pls test)

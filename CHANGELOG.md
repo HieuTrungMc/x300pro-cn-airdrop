@@ -1,3 +1,8 @@
+## 1.3
+- Added support for firmware PD2502_A_17.1.13.26.W10.
+
+After the update, soft reboot.
+
 ## 1.2
 - Added support for firmware PD2502_A_17.1.13.12.W10.
 - Quick Share extension is now 1.0.1019059359. The module installs it for you.
