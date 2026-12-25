@@ -1,3 +1,8 @@
+## 1.4
+- Fixed sending videos to iPhone failing instantly.
+
+After the update, soft reboot.
+
 ## 1.3
 - Added support for firmware PD2502_A_17.1.13.26.W10.
 

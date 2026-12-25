@@ -22,6 +22,9 @@ typedef struct {
 static const bool_entry overrides[] = {
     BOOL_ENTRY("45838435", 1), /* Per-transfer receive progress callback */
     BOOL_ENTRY("45768303", 0), /* StartMoseyConfig.daemon_amsdu */
+    /* Apple location metadata injection. Google turned it on server-side in 2026-12; its MP4
+     * rewrite throws on the vivo camera's uuid boxes, so every camera video fails to send. */
+    BOOL_ENTRY("45884192", 0),
 };
 _Static_assert(sizeof(bool_entry) == 26, "unexpected wire entry size");
 enum { override_count = sizeof(overrides) / sizeof(overrides[0]) };
