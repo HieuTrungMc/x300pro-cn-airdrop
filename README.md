@@ -28,9 +28,9 @@ The CN firmware already has vivo's AirDrop driver (`wonder.ko`), it's just never
 ## Install / remove
 Instruction will be updated in a later time.
 
-For temproot, install these APKs: [Shark-en](https://github.com/kpgc10kai/Shark-en/releases/tag/Shark-en_2.5.18) and [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/KernelSU_Next_v3.4.2_33355-release.apk)
+For temproot, install [Shark-en](https://github.com/kpgc10kai/Shark-en/releases) and either [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/KernelSU_Next_v3.4.2_33355-release.apk) (legacy) or [FinaSU](https://github.com/LyraVoid/FinaSU/releases/download/v2.1.1/FinaSU_v2.1.1_33448-release.apk) (for firmware 17.1.13.12 and up).
 
-Flash the zip in the KernelSU manager and reboot. Then press **Action** to turn AirDrop support on or off, it also shows the status.
+Flash the zip in your chosen manager and reboot. Then press **Action** to turn AirDrop support on or off, it also shows the status.
 
 Uninstall from the manager will restore permissions and Quick Share extension's component state.
 
